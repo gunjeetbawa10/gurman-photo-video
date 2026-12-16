@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #060608;
+    color: #fafafa;
+    font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #060608;
+    color: #fafafa;
+  }
+}
+
+.font-serif {
+  font-family: "Bodoni Moda", Georgia, serif;
+}
+
+.font-sans {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+}

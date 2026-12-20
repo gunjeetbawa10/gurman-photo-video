@@ -10,7 +10,7 @@
 
   body {
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #060608;
     color: #fafafa;
   }

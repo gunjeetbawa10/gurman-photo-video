@@ -1,440 +1,195 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Camera,
-  Check,
-  Film,
-  Mail,
-  Phone,
-  Sparkles,
-  Star,
-  Tv,
-} from "lucide-react";
+import React, { useState, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function GurmanHome() {
-  const [billboardNames, setBillboardNames] = useState("ELENA & MARCUS");
-  const [billboardDate, setBillboardDate] = useState("NEW YORK CITY · 2026");
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([
-    "photo",
-    "cinema",
-    "billboard",
-  ]);
-  const [submitted, setSubmitted] = useState(false);
-  const [clientName, setClientName] = useState("");
-  const [clientPhone, setClientPhone] = useState("");
+export default function GurmanEditorialMonograph() {
+  const [names, setNames] = useState("ELENA & MARCUS");
+  const [subline, setSubline] = useState("MANHATTAN · 2026");
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", date: "" });
 
-  const toggleAddon = (id: string) => {
-    setSelectedAddons((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  };
-
-  const PACKAGES = [
-    {
-      id: "photo",
-      name: "Full-Day Editorial Photography",
-      price: 2400,
-      desc: "High-fashion lighting, Manhattan & Brooklyn locations, full retouched gallery.",
-    },
-    {
-      id: "cinema",
-      name: "4K Wedding Cinema & Drone",
-      price: 2200,
-      desc: "Multi-cam ceremony & reception film, aerial skyline shots, custom colour grade.",
-    },
-    {
-      id: "billboard",
-      name: "Times Square Digital Billboard Feature",
-      price: 950,
-      desc: "See your portrait lit up live in the heart of Times Square with full street-level photo/video proof.",
-    },
-  ];
-
-  const totalEstimate = PACKAGES.filter((p) =>
-    selectedAddons.includes(p.id)
-  ).reduce((acc, p) => acc + p.price, 0);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
 
   return (
-    <div className="min-h-screen bg-[#060608] text-[#FAFAFA]">
-      {/* High-Fashion NYC Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#060608]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-          <a href="#" className="flex flex-col">
-            <span className="font-serif text-xl font-semibold tracking-[0.12em] uppercase">
-              GURMAN
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.26em] text-[#F5B700]">
-              Photo · Cinema · Times Square
-            </span>
+    <div className="min-h-screen bg-[#070708] text-[#F6F5F2] selection:bg-[#D8B26E] selection:text-[#070708]">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070708]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 text-[11px] uppercase tracking-[0.26em] lg:px-12">
+          <a href="#" className="font-serif text-base tracking-[0.2em]">
+            GURMAN
           </a>
-
-          <nav className="hidden items-center gap-8 text-xs font-medium uppercase tracking-[0.18em] text-white/70 md:flex">
-            <a href="#billboard" className="transition hover:text-[#F5B700]">
-              Times Square
-            </a>
-            <a href="#packages" className="transition hover:text-[#F5B700]">
-              Build Package
-            </a>
-            <a href="#book" className="transition hover:text-[#F5B700]">
-              Book NYC Date
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="tel:+19178258225"
-              className="hidden text-xs font-medium tracking-wider text-white/80 hover:text-[#F5B700] sm:block"
-            >
-              +1 (917) 825-8225
-            </a>
-            <a
-              href="#book"
-              className="rounded-full bg-[#F5B700] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#060608] transition hover:bg-[#ffd040]"
-            >
-              Inquire Now
-            </a>
-          </div>
+          <span className="hidden text-white/45 md:block">
+            ALEXANDER GURMAN · BROOKLYN &amp; MANHATTAN · 274 REVIEWS
+          </span>
+          <a
+            href="#inquire"
+            className="border-b border-[#D8B26E] pb-0.5 text-[#D8B26E] hover:text-white"
+          >
+            Inquire
+          </a>
         </div>
       </header>
 
-      {/* Split Editorial Hero */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F5B700]/35 bg-[#F5B700]/10 px-4 py-1.5 text-xs font-medium text-[#F5B700]"
-              >
-                <Star className="h-3.5 w-3.5 fill-[#F5B700] text-[#F5B700]" />
-                <span>4.9★ · 274 Verified Reviews in New York City</span>
-              </motion.div>
+      {/* High-Fashion NYC Magazine Cover Hero */}
+      <section ref={heroRef} className="pt-10 pb-20 lg:pt-16 lg:pb-28">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-4 text-[10px] uppercase tracking-[0.26em] text-white/45">
+            <span>4.9★ · 274 VERIFIED NEW YORK REVIEWS</span>
+            <span>WEDDINGS · 4K DRONE · TIMES SQUARE BILLBOARDS</span>
+          </div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 26 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.08, ease: EASE }}
-                className="mt-6 font-serif text-5xl leading-[1.02] font-normal tracking-tight sm:text-7xl"
-              >
-                New York weddings, shot for the{" "}
-                <span className="italic text-[#F5B700]">brightest lights</span>{" "}
-                on Earth.
-              </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.95, ease: EASE }}
+            className="font-serif mt-8 text-[clamp(3.2rem,9vw,8.6rem)] leading-[0.9] font-normal tracking-[-0.03em]"
+          >
+            New York weddings, lit like{" "}
+            <span className="italic text-[#D8B26E]">cinema</span>.
+          </motion.h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.16, ease: EASE }}
-                className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
-              >
-                Led by Brooklyn photographer and filmmaker Alexander Gurman.
-                Editorial wedding photography, 4K drone cinema, and our
-                signature Times Square digital billboard showcases — trusted by
-                over 270 New York couples.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.24, ease: EASE }}
-                className="mt-9 flex flex-wrap items-center gap-4"
-              >
-                <a
-                  href="#billboard"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5B700] px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-[#060608] transition hover:bg-[#ffd040]"
-                >
-                  Preview Your Times Square Billboard
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="https://instagram.com/gurmanfashion"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:border-[#F5B700]"
-                >
-                  <Camera className="h-4 w-4 text-[#F5B700]" />
-                  @gurmanfashion
-                </a>
-              </motion.div>
+          <div className="mt-12 overflow-hidden bg-[#121215]">
+            <div className="aspect-[16/10] w-full overflow-hidden lg:aspect-[21/9]">
+              <motion.img
+                style={{ scale }}
+                src="/images/gurman-hero.jpg"
+                alt="Editorial Manhattan wedding couple at twilight"
+                className="h-full w-full object-cover"
+              />
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.95, delay: 0.15, ease: EASE }}
-              className="lg:col-span-6"
-            >
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl shadow-[#F5B700]/10">
-                <img
-                  src="/images/gurman-hero.jpg"
-                  alt="Luxury fashion editorial wedding couple in Manhattan at dusk"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-transparent" />
-                <div className="absolute right-6 bottom-6 left-6 flex items-end justify-between">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#F5B700]">
-                      Brooklyn · Manhattan · Tri-State
-                    </p>
-                    <p className="font-serif text-2xl">
-                      Alexander Gurman Studio
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-white/20 bg-black/60 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-                    274 ★ Reviews
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+          </div>
+          <div className="mt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-white/45">
+            <span>PLATE 01 — MIDTOWN DUSK EDITORIAL</span>
+            <span>BROOKLYN · MANHATTAN · TRI-STATE</span>
           </div>
         </div>
       </section>
 
-      {/* Interactive Times Square Billboard Live Preview */}
-      <section
-        id="billboard"
-        className="border-y border-white/10 bg-[#0D0D12] py-24 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      {/* Editorial Times Square Installation Preview */}
+      <section className="border-y border-white/12 bg-[#0D0D10] py-24 lg:py-36">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#FF3B30]">
-                <Tv className="h-4 w-4" />
-                Signature NYC Experience
-              </div>
-              <h2 className="mt-3 font-serif text-4xl font-normal sm:text-5xl">
-                Put your love story on a{" "}
-                <span className="italic text-[#F5B700]">Times Square</span>{" "}
-                billboard.
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[#D8B26E]">
+                SIGNATURE NYC INSTALLATION
+              </p>
+              <h2 className="font-serif mt-4 text-4xl font-normal leading-[1.08] sm:text-5xl">
+                Preview your portrait live above Times Square.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-white/70">
-                Surprise your partner after a proposal, celebrate your wedding
-                night, or launch a fashion brand right in Midtown Manhattan.
-                Type your names below to preview how it lights up Broadway.
+              <p className="mt-5 text-sm leading-[1.8] text-white/65">
+                Type your names below to see how your wedding night or proposal
+                portrait illuminates Broadway — photographed from street level
+                by our Manhattan team.
               </p>
 
-              <div className="mt-8 space-y-4">
-                <div>
-                  <label className="block text-[11px] uppercase tracking-[0.2em] text-white/55">
-                    Headline / Couple Names
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={28}
-                    value={billboardNames}
-                    onChange={(e) =>
-                      setBillboardNames(e.target.value.toUpperCase())
-                    }
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-[#060608] px-4 py-3 text-sm font-semibold tracking-wider text-white outline-none focus:border-[#F5B700]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] uppercase tracking-[0.2em] text-white/55">
-                    Subline / Date
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={32}
-                    value={billboardDate}
-                    onChange={(e) =>
-                      setBillboardDate(e.target.value.toUpperCase())
-                    }
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-[#060608] px-4 py-3 text-sm tracking-wider text-white outline-none focus:border-[#F5B700]"
-                  />
-                </div>
+              <div className="mt-10 space-y-6">
+                <input
+                  type="text"
+                  maxLength={26}
+                  value={names}
+                  onChange={(e) => setNames(e.target.value.toUpperCase())}
+                  className="w-full border-b border-white/25 bg-transparent pb-3 text-sm tracking-[0.2em] text-white outline-none focus:border-[#D8B26E]"
+                />
+                <input
+                  type="text"
+                  maxLength={30}
+                  value={subline}
+                  onChange={(e) => setSubline(e.target.value.toUpperCase())}
+                  className="w-full border-b border-white/25 bg-transparent pb-3 text-sm tracking-[0.2em] text-white outline-none focus:border-[#D8B26E]"
+                />
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="relative overflow-hidden rounded-[2rem] border border-[#F5B700]/30 shadow-2xl shadow-black">
+            <div className="relative lg:col-span-7">
+              <div className="relative overflow-hidden bg-black">
                 <img
                   src="/images/gurman-billboard.jpg"
                   alt="Times Square digital billboard display at night"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <motion.div
-                  key={billboardNames + billboardDate}
-                  initial={{ opacity: 0.6, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="absolute right-6 bottom-6 left-6 rounded-2xl border border-[#F5B700]/50 bg-black/75 p-6 text-center backdrop-blur-md"
-                >
-                  <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-[#FF3B30]">
-                    ● LIVE BROADWAY PREVIEW
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute right-8 bottom-8 left-8 border-t border-[#D8B26E]/50 pt-5 text-center">
+                  <p className="font-serif text-3xl tracking-[0.18em] text-white sm:text-4xl">
+                    {names || "YOUR NAMES"}
                   </p>
-                  <p className="mt-2 font-serif text-3xl tracking-widest text-white sm:text-4xl">
-                    {billboardNames || "YOUR NAMES HERE"}
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.32em] text-[#D8B26E]">
+                    {subline || "NEW YORK CITY"}
                   </p>
-                  <p className="mt-1 text-xs font-medium tracking-[0.26em] text-[#F5B700]">
-                    {billboardDate || "NEW YORK CITY"}
-                  </p>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Package Builder */}
-      <section id="packages" className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#F5B700]">
-                Custom NYC Coverage
-              </span>
-              <h2 className="mt-3 font-serif text-4xl font-normal sm:text-5xl">
-                Build your wedding & media suite.
-              </h2>
-            </div>
-            <div className="rounded-2xl border border-[#F5B700]/35 bg-[#F5B700]/10 px-6 py-4 text-right">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#F5B700]">
-                Estimated Guide
-              </p>
-              <p className="font-serif text-3xl text-white">
-                ${totalEstimate.toLocaleString()}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PACKAGES.map((pkg) => {
-              const active = selectedAddons.includes(pkg.id);
-              return (
-                <button
-                  key={pkg.id}
-                  type="button"
-                  onClick={() => toggleAddon(pkg.id)}
-                  className={`flex flex-col justify-between rounded-3xl border p-8 text-left transition ${
-                    active
-                      ? "border-[#F5B700] bg-[#14120C] shadow-lg shadow-[#F5B700]/10"
-                      : "border-white/10 bg-[#0D0D11] opacity-75 hover:opacity-100"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B700]">
-                        From ${pkg.price.toLocaleString()}
-                      </span>
-                      <div
-                        className={`flex h-6 w-6 items-center justify-center rounded-full border ${
-                          active
-                            ? "border-[#F5B700] bg-[#F5B700] text-[#060608]"
-                            : "border-white/30"
-                        }`}
-                      >
-                        {active && <Check className="h-3.5 w-3.5" />}
-                      </div>
-                    </div>
-                    <h3 className="mt-5 font-serif text-2xl text-white">
-                      {pkg.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/65">
-                      {pkg.desc}
-                    </p>
-                  </div>
-                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
-                    {active ? "Selected in your package" : "Click to add"}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Direct Booking Section */}
-      <section id="book" className="border-t border-white/10 bg-[#0C0C10] py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <div className="rounded-[2.25rem] border border-white/15 bg-[#060608] p-8 sm:p-12">
-            <div className="text-center">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#F5B700]">
-                2704 Batchelder St, Brooklyn, NY 11235
-              </span>
-              <h2 className="mt-3 font-serif text-4xl font-normal sm:text-5xl">
-                Lock in your New York date.
-              </h2>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
-                <a
-                  href="tel:+19178258225"
-                  className="flex items-center gap-1.5 hover:text-[#F5B700]"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#F5B700]" />
-                  +1 (917) 825-8225
-                </a>
-                <a
-                  href="mailto:support@agurman.com"
-                  className="flex items-center gap-1.5 hover:text-[#F5B700]"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#F5B700]" />
-                  support@agurman.com
-                </a>
-              </div>
-            </div>
-
-            {submitted ? (
-              <div className="mt-10 rounded-2xl border border-[#F5B700]/40 bg-[#12100B] p-8 text-center">
-                <Sparkles className="mx-auto h-9 w-9 text-[#F5B700]" />
-                <h3 className="mt-4 font-serif text-3xl">
-                  Request Received, {clientName}.
-                </h3>
-                <p className="mt-2 text-sm text-white/70">
-                  Alexander Gurman&apos;s team will contact you at {clientPhone}{" "}
-                  with your custom quote (${totalEstimate.toLocaleString()}{" "}
-                  guide).
-                </p>
-              </div>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="mt-10 grid gap-5 sm:grid-cols-2"
-              >
-                <input
-                  required
-                  type="text"
-                  placeholder="Your full name"
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#101016] px-4 py-3.5 text-sm text-white outline-none focus:border-[#F5B700]"
-                />
-                <input
-                  required
-                  type="tel"
-                  placeholder="Phone / Text number"
-                  value={clientPhone}
-                  onChange={(e) => setClientPhone(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#101016] px-4 py-3.5 text-sm text-white outline-none focus:border-[#F5B700]"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[#F5B700] py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#060608] transition hover:bg-[#ffd040] sm:col-span-2"
-                >
-                  Request Custom NYC Quote (${totalEstimate.toLocaleString()}{" "}
-                  Selected)
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 py-10 text-xs text-white/45">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:flex-row lg:px-10">
-          <p>
-            © {new Date().getFullYear()} Gurman Photo Video · Alexander Gurman
-            Studio
+      {/* Direct NYC Studio Desk */}
+      <section id="inquire" className="py-24 lg:py-32">
+        <div className="mx-auto max-w-3xl px-6">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[#D8B26E]">
+            2704 BATCHELDER ST, BROOKLYN NY · (917) 825-8225
           </p>
-          <p>2704 Batchelder St, Brooklyn, NY 11235 · +1 (917) 825-8225</p>
+          <h2 className="font-serif mt-3 text-4xl font-normal sm:text-5xl">
+            Inquire with Alexander Gurman.
+          </h2>
+
+          {sent ? (
+            <p className="font-serif mt-8 border-t border-[#D8B26E] pt-6 text-2xl italic">
+              Received, {form.name}. Our Brooklyn studio will reply to{" "}
+              {form.email} shortly.
+            </p>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSent(true);
+              }}
+              className="mt-10 grid gap-8 sm:grid-cols-2"
+            >
+              <input
+                required
+                type="text"
+                placeholder="Your name"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="border-b border-white/25 bg-transparent pb-3 text-sm text-white outline-none focus:border-[#D8B26E]"
+              />
+              <input
+                required
+                type="email"
+                placeholder="Email address"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="border-b border-white/25 bg-transparent pb-3 text-sm text-white outline-none focus:border-[#D8B26E]"
+              />
+              <input
+                type="text"
+                placeholder="Event date & NYC venue"
+                value={form.date}
+                onChange={(e) => setForm({ ...form, date: e.target.value })}
+                className="border-b border-white/25 bg-transparent pb-3 text-sm text-white outline-none focus:border-[#D8B26E] sm:col-span-2"
+              />
+              <button
+                type="submit"
+                className="w-fit border border-[#D8B26E] bg-[#D8B26E] px-10 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#070708] transition hover:bg-transparent hover:text-[#D8B26E]"
+              >
+                Request NYC Availability
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10 py-8 text-[10px] uppercase tracking-[0.24em] text-white/40">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-6 sm:flex-row lg:px-12">
+          <span>© {new Date().getFullYear()} GURMAN PHOTO VIDEO · NEW YORK</span>
+          <span>SUPPORT@AGURMAN.COM · @GURMANFASHION</span>
         </div>
       </footer>
     </div>
